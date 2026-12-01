@@ -7,8 +7,8 @@ import (
 	"text/template"
 	"time"
 
-	"github.com/charmbracelet/bubbles/textinput"
-	tea "github.com/charmbracelet/bubbletea"
+	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
 	"github.com/joho/godotenv"
 	"github.com/mahalde/advent-of-code/files"
 )
@@ -65,13 +65,13 @@ func initialModel() model {
 	yearInput.Placeholder = time.Now().Format("2006")
 	yearInput.Focus()
 	yearInput.CharLimit = 4
-	yearInput.Width = 20
+	yearInput.SetWidth(20)
 
 	dayInput := textinput.New()
 	dayInput.Prompt = "Enter the day: "
 	dayInput.Placeholder = time.Now().Format("02")
 	dayInput.CharLimit = 2
-	dayInput.Width = 20
+	dayInput.SetWidth(20)
 
 	return model{year: yearInput, day: dayInput, focus: 0}
 }
@@ -82,11 +82,11 @@ func (m model) Init() tea.Cmd {
 
 func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	switch msg := msg.(type) {
-	case tea.KeyMsg:
-		switch msg.Type {
-		case tea.KeyCtrlC, tea.KeyEsc:
+	case tea.KeyPressMsg:
+		switch msg.String() {
+		case "ctrl+c", "esc":
 			return m, tea.Quit
-		case tea.KeyEnter:
+		case "enter":
 			if m.focus == 0 {
 				m.focus = 1
 				m.day.Focus()
@@ -95,7 +95,7 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 				m.done = true
 				return m, tea.Quit
 			}
-		case tea.KeyTab:
+		case "tab":
 			if m.focus == 0 {
 				m.focus = 1
 				m.year.Blur()
@@ -120,9 +120,9 @@ func (m model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	return m, cmd
 }
 
-func (m model) View() string {
+func (m model) View() tea.View {
 	if m.done {
-		return ""
+		return tea.NewView("")
 	}
 	var b strings.Builder
 	b.WriteString(m.year.View())
@@ -132,7 +132,7 @@ func (m model) View() string {
 	if m.err != nil {
 		b.WriteString("\n\nError: " + m.err.Error())
 	}
-	return b.String()
+	return tea.NewView(b.String())
 }
 
 func getSessionToken() (string, error) {
