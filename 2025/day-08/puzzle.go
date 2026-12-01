@@ -2,13 +2,13 @@ package main
 
 import (
 	"fmt"
+	"maps"
 	"math"
 	"slices"
 
 	"github.com/mahalde/advent-of-code/datastructures"
 	"github.com/mahalde/advent-of-code/files"
 	"github.com/mahalde/advent-of-code/vectors"
-	"golang.org/x/exp/maps"
 )
 
 func main() {
@@ -47,7 +47,7 @@ func SolvePart1(input []string, totalConnections int) int {
 		connectBoxes(box1, box2, &circuits)
 	}
 
-	allCircuits := maps.Keys(circuits)
+	allCircuits := slices.Collect(maps.Keys(circuits))
 	slices.SortFunc(allCircuits, func(a, b *Circuit) int {
 		return b.Size - a.Size
 	})

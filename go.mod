@@ -6,7 +6,6 @@ require (
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.2.0
 	github.com/joho/godotenv v1.5.1
-	golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0
 )
 
 require (
