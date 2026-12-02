@@ -25,3 +25,11 @@ func Delta(x int) int {
 	}
 	return 0
 }
+
+// ForwardSteps returns how many steps it takes to move forward from position
+// from to position to on a ring of the given size.
+// The result is always in [1, size]: if from equals to, a full lap is needed.
+// Positions outside [0, size] are wrapped onto the ring.
+func ForwardSteps(from, to, size int) int {
+	return ((to-from-1)%size+size)%size + 1
+}

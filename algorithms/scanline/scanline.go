@@ -61,7 +61,7 @@ func BuildSpans(points []*tuples.Tuple) (offsetX, offsetY, width, height int, sp
 
 	var verticalEdges []verticalEdge
 	var horizontalEdges []horizontalEdge
-	for i := 0; i < len(points); i++ {
+	for i := range points {
 		p1 := points[i]
 		p2 := points[(i+1)%len(points)]
 		x1 := p1.X - offsetX
