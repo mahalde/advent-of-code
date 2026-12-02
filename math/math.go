@@ -31,5 +31,10 @@ func Delta(x int) int {
 // The result is always in [1, size]: if from equals to, a full lap is needed.
 // Positions outside [0, size] are wrapped onto the ring.
 func ForwardSteps(from, to, size int) int {
-	return ((to-from-1)%size+size)%size + 1
+	return Mod(to-from-1, size) + 1
+}
+
+// Mod returns a modulo m, always in [0, m), unlike Go's % which keeps the sign of a.
+func Mod(a, m int) int {
+	return (a%m + m) % m
 }

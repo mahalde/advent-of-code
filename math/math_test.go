@@ -25,6 +25,25 @@ func TestAbs(t *testing.T) {
 	}
 }
 
+func TestMod(t *testing.T) {
+	test := []struct {
+		a, m     int
+		expected int
+	}{
+		{7, 5, 2},
+		{-7, 5, 3},
+		{-5, 5, 0},
+		{0, 5, 0},
+		{-201, 100, 99},
+	}
+
+	for _, tt := range test {
+		if got := math.Mod(tt.a, tt.m); got != tt.expected {
+			t.Errorf("Mod(%v, %v): expected %v, but got %v", tt.a, tt.m, tt.expected, got)
+		}
+	}
+}
+
 func TestForwardSteps(t *testing.T) {
 	test := []struct {
 		from, to, size int

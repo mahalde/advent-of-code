@@ -5,6 +5,7 @@ import (
 
 	"github.com/mahalde/advent-of-code/conv"
 	"github.com/mahalde/advent-of-code/files"
+	"github.com/mahalde/advent-of-code/math"
 )
 
 func main() {
@@ -20,19 +21,9 @@ func main() {
 }
 
 func SolvePart1(input []string) int {
-	dial := 50
-	timesZero := 0
+	dial, timesZero := 50, 0
 	for _, line := range input {
-		if line[0] == 'R' {
-			dial += conv.ToInt(line[1:])
-			dial %= 100
-		} else {
-			dial -= conv.ToInt(line[1:])
-			if dial < 0 {
-				dial = (100 - (dial * -1 % 100)) % 100
-			}
-		}
-
+		dial = math.Mod(dial+parseRotation(line), 100)
 		if dial == 0 {
 			timesZero++
 		}
@@ -41,30 +32,27 @@ func SolvePart1(input []string) int {
 }
 
 func SolvePart2(input []string) int {
-	dial := 50
-	timesZero := 0
+	dial, timesZero := 50, 0
 	for _, line := range input {
-		if line[0] == 'R' {
-			dial += conv.ToInt(line[1:])
-			timesZero += (dial - 1) / 100
-			dial %= 100
-		} else {
-			wasZero := dial == 0
-			amount := conv.ToInt(line[1:])
-			timesZero += amount / 100
-			amount %= 100
-			dial -= amount
-			if dial < 0 {
-				dial = (100 - (dial * -1)) % 100
-				if !wasZero {
-					timesZero++
-				}
-			}
+		rotation := parseRotation(line)
+		first := math.ForwardSteps(dial, 0, 100)
+		if rotation < 0 {
+			first = math.ForwardSteps(0, dial, 100)
 		}
-
-		if dial == 0 {
-			timesZero++
+		if math.Abs(rotation) >= first {
+			timesZero += 1 + (math.Abs(rotation)-first)/100
 		}
+		dial = math.Mod(dial+rotation, 100)
 	}
 	return timesZero
+}
+
+// parseRotation turns a line like "R48" or "L5" into a signed number of clicks:
+// positive for right, negative for left.
+func parseRotation(line string) int {
+	amount := conv.ToInt(line[1:])
+	if line[0] == 'L' {
+		return -amount
+	}
+	return amount
 }
